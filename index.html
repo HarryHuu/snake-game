@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>贪吃蛇</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <!-- HUD：当前分数 / 最高分 / 长度 / 已用时（规格 3.1） -->
+    <div class="hud">
+      <span class="hud-item">分数 <strong id="hud-score">0</strong></span>
+      <span class="hud-item">最高 <strong id="hud-best">0</strong></span>
+      <span class="hud-item">长度 <strong id="hud-length">3</strong></span>
+      <span class="hud-item">用时 <strong id="hud-time">0:00</strong></span>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- 主菜单：难度 / 边界模式选择 + 开始 -->
+      <div id="screen-menu" class="screen">
+        <p class="screen-title">贪吃蛇</p>
+
+        <div class="menu-row">
+          <span class="menu-label">难度</span>
+          <div class="seg" id="seg-difficulty">
+            <button type="button" data-value="casual">休闲</button>
+            <button type="button" data-value="normal">普通</button>
+            <button type="button" data-value="hard">困难</button>
+          </div>
+        </div>
+
+        <div class="menu-row">
+          <span class="menu-label">边界</span>
+          <div class="seg" id="seg-boundary">
+            <button type="button" data-value="classic">经典</button>
+            <button type="button" data-value="wrap">穿墙</button>
+          </div>
+        </div>
+
+        <div class="menu-row">
+          <span class="menu-label">音效</span>
+          <button type="button" id="btn-sound" class="btn small">音效：开</button>
+        </div>
+
+        <p class="menu-best">本难度最高分 <strong id="menu-best">0</strong></p>
+
+        <ul class="screen-help">
+          <li>方向键 / WASD 控制移动</li>
+          <li>空格 暂停 · R 重开 · Esc 主菜单</li>
+        </ul>
+        <button type="button" id="btn-start" class="btn primary">开始游戏</button>
+      </div>
+
+      <!-- 暂停页：半透明遮罩，点击任意处或按空格恢复 -->
+      <div id="screen-pause" class="screen hidden">
+        <p class="screen-title">已暂停</p>
+        <button type="button" id="btn-resume" class="btn primary">继续</button>
+        <p class="screen-sub">按空格或点击此处恢复</p>
+      </div>
+
+      <!-- 结算页：死亡闪烁播完后显示 -->
+      <div id="screen-over" class="screen hidden">
+        <p class="screen-title">游戏结束</p>
+        <p id="over-record" class="over-record hidden">新纪录！</p>
+        <p class="over-score">本局分数 <strong id="over-score">0</strong></p>
+        <p id="over-reason" class="screen-sub"></p>
+        <div class="btn-row">
+          <button type="button" id="btn-restart" class="btn primary">重开 (R)</button>
+          <button type="button" id="btn-menu" class="btn">主菜单 (Esc)</button>
+        </div>
+      </div>
+
+      <!-- 通关页（规格 3.5） -->
+      <div id="screen-win" class="screen hidden">
+        <p class="screen-title win-title">完美通关</p>
+        <p id="win-record" class="over-record hidden">新纪录！</p>
+        <p class="over-score">本局分数 <strong id="win-score">0</strong></p>
+        <p id="win-time" class="screen-sub"></p>
+        <div class="btn-row">
+          <button type="button" id="btn-win-restart" class="btn primary">重开 (R)</button>
+          <button type="button" id="btn-win-menu" class="btn">主菜单 (Esc)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 虚拟方向键：半透明，仅触屏设备显示（input.js 用 pointer:coarse 判断） -->
+    <div id="dpad" class="dpad">
+      <button type="button" class="dpad-btn up" data-dir="up">▲</button>
+      <button type="button" class="dpad-btn left" data-dir="left">◀</button>
+      <button type="button" class="dpad-btn pause" data-action="pause" aria-label="暂停或继续">⏸</button>
+      <button type="button" class="dpad-btn right" data-dir="right">▶</button>
+      <button type="button" class="dpad-btn down" data-dir="down">▼</button>
+    </div>
+
+    <p class="controls-hint">方向键 / WASD 移动 · 空格 暂停 · R 重开 · Esc 主菜单</p>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

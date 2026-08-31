@@ -1,0 +1,325 @@
+/* ============================================
+   配色与基础样式（CSS 变量集中在顶部，便于统一调整）
+   ============================================ */
+:root {
+  --bg: #0f1419;            /* 页面 / 画布背景 */
+  --panel: #1a222c;         /* 面板底色 */
+  --text: #e6edf3;          /* 主文字 */
+  --text-dim: #8b98a5;      /* 次要文字 */
+  --accent: #5ad46a;        /* 强调色（蛇 / 主按钮） */
+  --accent-dark: #3aa84a;   /* 强调色按下态 */
+  --gold: #ffd54a;          /* 金果 / 通关标题 */
+  --danger: #ff6b6b;        /* 危险 / 死亡 */
+  --grid-line: rgba(255, 255, 255, 0.04); /* 网格线（画布内由 renderer 绘制，此处供参考） */
+  --overlay-bg: rgba(15, 20, 25, 0.78);   /* 各界面遮罩背景 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overscroll-behavior: none; /* 触屏下拉不触发浏览器刷新 */
+}
+
+/* ============================================
+   页面布局
+   ============================================ */
+.game-shell {
+  width: min(92vmin, 560px); /* 画布区域随视口缩放，保持方形观感 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* 画布保持正方形：宽度撑满容器，高度按 1:1 */
+#game-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  touch-action: none; /* 阶段 8 触屏操作时禁止浏览器手势 */
+}
+
+.controls-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+/* ============================================
+   HUD
+   ============================================ */
+.hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.hud-item strong {
+  color: var(--text);
+  font-size: 1.05rem;
+  margin-left: 4px;
+}
+
+/* ============================================
+   界面遮罩（主菜单 / 暂停 / 结算共用）
+   ============================================ */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--overlay-bg);
+  text-align: center;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.screen-title {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em; /* 补偿最后一个字的字距 */
+}
+
+#screen-menu .screen-title {
+  color: var(--accent);
+}
+
+#screen-over .screen-title {
+  color: var(--danger);
+}
+
+.win-title {
+  color: var(--gold);
+}
+
+/* 菜单：难度 / 边界模式分段选择器 */
+.menu-best {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.menu-best strong {
+  color: var(--text);
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  width: 2.5em;
+  text-align: right;
+}
+
+.seg {
+  display: flex;
+  border: 1px solid var(--text-dim);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.seg button {
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.seg button + button {
+  border-left: 1px solid var(--text-dim);
+}
+
+.seg button:hover {
+  color: var(--text);
+}
+
+.seg button.active {
+  background: var(--accent);
+  color: #0b100d;
+  font-weight: 600;
+}
+
+.screen-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.screen-help {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.9;
+}
+
+/* 结算页：新纪录徽标 + 本局分数 */
+.over-record {
+  margin: 0;
+  padding: 2px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.over-record.hidden {
+  display: none;
+}
+
+.over-score {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-dim);
+}
+
+.over-score strong {
+  color: var(--text);
+  font-size: 1.5rem;
+  margin-left: 6px;
+}
+
+/* ============================================
+   按钮
+   ============================================ */
+.btn {
+  padding: 9px 22px;
+  border: 1px solid var(--text-dim);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  border-color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn.small {
+  padding: 5px 14px;
+  font-size: 0.85rem;
+}
+
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #0b100d;
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+}
+
+/* ============================================
+   虚拟方向键（规格 3.4）：半透明，仅触屏设备显示
+   .visible 由 input.js 通过 matchMedia(pointer: coarse) 添加
+   ============================================ */
+.dpad {
+  display: none;
+  grid-template-columns: repeat(3, minmax(48px, 64px));
+  grid-template-rows: repeat(3, minmax(48px, 64px));
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.dpad.visible {
+  display: grid;
+}
+
+.dpad-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06); /* 半透明 */
+  color: var(--text-dim);
+  font-size: 1.15rem;
+  cursor: pointer;
+  touch-action: manipulation; /* 防双击缩放 */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dpad-btn:active {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--text);
+}
+
+.dpad-btn.up { grid-area: 1 / 2; }
+.dpad-btn.left { grid-area: 2 / 1; }
+.dpad-btn.pause { grid-area: 2 / 2; font-size: 0.95rem; }
+.dpad-btn.right { grid-area: 2 / 3; }
+.dpad-btn.down { grid-area: 3 / 2; }
+
+/* ============================================
+   移动端响应式：小屏收紧留白；触屏设备隐藏键盘提示
+   ============================================ */
+@media (max-width: 480px) {
+  .game-shell {
+    width: 100%;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .hud {
+    font-size: 0.8rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .controls-hint {
+    display: none;
+  }
+}
